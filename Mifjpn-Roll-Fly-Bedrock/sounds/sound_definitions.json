@@ -1,0 +1,30 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "elytra.loop": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/mifjpn_roll/elytra_slipstream",
+          "volume": 0.78,
+          "pitch": 1.0
+        }
+      ]
+    },
+    "firework.launch": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/mifjpn_roll/booster_launch",
+          "volume": 0.85,
+          "pitch": 1.0
+        },
+        {
+          "name": "sounds/mifjpn_roll/booster_launch",
+          "volume": 0.85,
+          "pitch": 1.06
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.player.glide": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            "0.0",
+            "(v.mif_roll_prev_yaw = v.mif_roll_prev_yaw ?? q.body_y_rotation; v.mif_yaw_raw = q.body_y_rotation - v.mif_roll_prev_yaw; v.mif_yaw_step = v.mif_yaw_raw > 180.0 ? v.mif_yaw_raw - 360.0 : (v.mif_yaw_raw < -180.0 ? v.mif_yaw_raw + 360.0 : v.mif_yaw_raw); v.mif_roll_prev_yaw = q.body_y_rotation; v.mif_turn_rate = math.clamp((v.mif_turn_rate ?? 0.0) * 0.84 + v.mif_yaw_step * 0.95, -55.0, 55.0); v.mif_roll_gate = (v.mif_roll_gate ?? 1.0) * 0.82 + (((!q.is_item_equipped('main_hand') || q.is_item_name_any('slot.weapon.mainhand', 0, 'minecraft:firework_rocket')) && !q.is_sneaking) ? 0.18 : 0.0); v.mif_spin_acc = (v.mif_spin_acc ?? 0.0) + (v.mif_roll_gate > 0.5 ? (math.abs(v.mif_turn_rate) > 16.0 ? (v.mif_turn_rate > 0.0 ? 12.5 : -12.5) : 0.0) : 0.0); v.mif_spin_acc = (math.abs(v.mif_turn_rate) <= 16.0 || v.mif_roll_gate <= 0.5) ? (v.mif_spin_acc * 0.85) : v.mif_spin_acc; return 0.0;)",
+            "0.0"
+          ],
+          "rotation": [
+            "90.0 + q.target_x_rotation + v.mif_roll_gate * math.sin(q.life_time * 180.0) * 1.6",
+            "v.mif_roll_gate * (-v.mif_turn_rate * 1.35 - v.mif_spin_acc)",
+            "0.0"
+          ]
+        },
+        "head": {
+          "rotation": [
+            "math.clamp(q.target_x_rotation - 45.0, -75.0, 35.0)",
+            "math.clamp(q.target_y_rotation, -45.0, 45.0)",
+            "v.mif_roll_gate * math.clamp(v.mif_turn_rate * 0.35, -18.0, 18.0)"
+          ]
+        },
+        "leftarm": {
+          "rotation": [
+            "q.is_sneaking ? -28.0 : (14.0 + v.mif_roll_gate * math.clamp(-v.mif_turn_rate * 0.45, -24.0, 24.0))",
+            "0.0",
+            "q.is_sneaking ? -58.0 : (-18.0 - v.mif_roll_gate * (6.0 + math.abs(v.mif_turn_rate) * 0.42))"
+          ]
+        },
+        "rightarm": {
+          "rotation": [
+            "q.is_sneaking ? -28.0 : (14.0 + v.mif_roll_gate * math.clamp(v.mif_turn_rate * 0.45, -24.0, 24.0))",
+            "0.0",
+            "q.is_sneaking ? 58.0 : (18.0 + v.mif_roll_gate * (6.0 + math.abs(v.mif_turn_rate) * 0.42))"
+          ]
+        },
+        "leftleg": {
+          "rotation": [
+            "math.sin(q.life_time * 240.0) * 2.2 * v.mif_roll_gate",
+            "0.0",
+            "-3.5 - (q.is_sneaking ? 12.0 : 0.0)"
+          ]
+        },
+        "rightleg": {
+          "rotation": [
+            "-math.sin(q.life_time * 240.0) * 2.2 * v.mif_roll_gate",
+            "0.0",
+            "3.5 + (q.is_sneaking ? 12.0 : 0.0)"
+          ]
+        }
+      }
+    },
+    "animation.elytra.gliding": {
+      "loop": true,
+      "bones": {
+        "left_wing": {
+          "position": [
+            "5.0",
+            "0.0",
+            "0.0"
+          ],
+          "rotation": [
+            "(v.mif_ew_prev = v.mif_ew_prev ?? q.body_y_rotation; v.mif_ew_d = q.body_y_rotation - v.mif_ew_prev; v.mif_ew_s = v.mif_ew_d > 180.0 ? v.mif_ew_d - 360.0 : (v.mif_ew_d < -180.0 ? v.mif_ew_d + 360.0 : v.mif_ew_d); v.mif_ew_prev = q.body_y_rotation; v.mif_ew_rate = math.clamp((v.mif_ew_rate ?? 0.0) * 0.84 + v.mif_ew_s * 0.95, -50.0, 50.0); v.mif_ew_on = ((!q.is_item_equipped('main_hand') || q.is_item_name_any('slot.weapon.mainhand', 0, 'minecraft:firework_rocket')) && !q.is_sneaking) ? 1.0 : 0.0; return 15.0 + math.cos(q.life_time * 320.0) * 1.4 * v.mif_ew_on + (q.is_sneaking ? 18.0 : 0.0);)",
+            "v.mif_ew_on * math.clamp(-v.mif_ew_rate * 0.28, -14.0, 14.0)",
+            "-22.0 - math.abs(q.vertical_speed) * 14.0 - (q.is_sneaking ? 26.0 : 0.0) - v.mif_ew_on * (math.clamp(v.mif_ew_rate * 0.45, -18.0, 22.0) + math.sin(q.life_time * 420.0) * 1.8)"
+          ]
+        },
+        "right_wing": {
+          "position": [
+            "-5.0",
+            "0.0",
+            "0.0"
+          ],
+          "rotation": [
+            "15.0 + math.cos(q.life_time * 320.0) * 1.4 * v.mif_ew_on + (q.is_sneaking ? 18.0 : 0.0)",
+            "v.mif_ew_on * math.clamp(-v.mif_ew_rate * 0.28, -14.0, 14.0)",
+            "22.0 + math.abs(q.vertical_speed) * 14.0 + (q.is_sneaking ? 26.0 : 0.0) + v.mif_ew_on * (math.clamp(-v.mif_ew_rate * 0.45, -18.0, 22.0) + math.sin(q.life_time * 420.0) * 1.8)"
+          ]
+        }
+      }
+    }
+  }
+}

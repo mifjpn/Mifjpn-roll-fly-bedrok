@@ -1,0 +1,8 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "aero_booster_rocket",
+    "metalness_emissive_roughness": "aero_booster_rocket_mer",
+    "normal": "aero_booster_rocket_normal"
+  }
+}
