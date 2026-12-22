@@ -8,8 +8,6 @@
 
 Procedural **F5 Chase-View Elytra Barrel Roll & Coordinated Banking Kinetics (with Mouse-Wheel Hotbar Slot ON/OFF Toggle), 256x128 Aero-Titanium Elytra PBR, 3D Gyro-Ring Booster Rocket & FFT Slipstream Audio (`Mifjpn-Roll-Fly-Bedrock.mcpack`)** engineered from scratch for **Minecraft Bedrock & Pocket Edition 26.0+** (`min_engine_version: 1.26.0`, RenderDragon / Vibrant Visuals).
 
-外部 Mod（Java / Fabric / Cicada 等）・外部画像・外部音源を一切使用せず、**`F5` キーの3人称後方チェイス視点（自分の背中と前方の空が同時に見渡せる視点）で滑空ボディと左右エリトラ翼が旋回角速度に応じてバンク＆連続360°バレルロールする Molang フライトアニメーション** と、**マウスホイール1ノッチで即座に水平安定モードへ切り替えられるスロットトグル機構** を `NumPy` + `Pillow` + 標準 `wave` から自動合成するパック（MITライセンス）です。
-
 ---
 
 ## Flight Controls / 操作方法（マウスホイール ON/OFF ＆ F5 チェイス視点）
